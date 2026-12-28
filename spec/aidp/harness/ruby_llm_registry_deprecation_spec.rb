@@ -17,6 +17,10 @@ RSpec.describe Aidp::Harness::RubyLLMRegistry, "deprecation handling" do
     cache.add_deprecated_model(provider: "anthropic", model_id: "claude-sonnet-4-5", replacement: "claude-haiku-4-5")
     cache.add_deprecated_model(provider: "anthropic", model_id: "claude-opus-4-5", replacement: "claude-haiku-4-5-20251001")
     cache.add_deprecated_model(provider: "anthropic", model_id: "claude-opus-4-5-20251101", replacement: "claude-haiku-4-5-20251001")
+    # Deprecated stand-in that is a real, currently-registered standard-tier
+    # model (unlike the other seeds above, which exercise cache-only lookups
+    # and don't need to exist in the live ruby_llm registry).
+    cache.add_deprecated_model(provider: "anthropic", model_id: "claude-fable-5-2", replacement: "claude-sonnet-5")
   end
 
   after do
@@ -70,8 +74,8 @@ RSpec.describe Aidp::Harness::RubyLLMRegistry, "deprecation handling" do
     end
 
     it "returns model ID for deprecated model when skip_deprecated is false" do
-      result = registry.resolve_model("claude-sonnet-4-5-20250929", provider: "anthropic", skip_deprecated: false)
-      expect(result).to eq("claude-sonnet-4-5-20250929")
+      result = registry.resolve_model("claude-opus-4-5", provider: "anthropic", skip_deprecated: false)
+      expect(result).to eq("claude-opus-4-5")
     end
 
     it "returns non-deprecated model regardless of skip_deprecated" do
@@ -90,12 +94,13 @@ RSpec.describe Aidp::Harness::RubyLLMRegistry, "deprecation handling" do
       expect(models).not_to include("claude-sonnet-4-5-20250929")
       expect(models).not_to include("claude-sonnet-4-5")
       expect(models).not_to include("claude-opus-4-5")
+      expect(models).not_to include("claude-fable-5-2")
     end
 
     it "includes deprecated models when skip_deprecated is false" do
       models = registry.models_for_tier("standard", provider: "anthropic", skip_deprecated: false)
 
-      expect(models).to include("claude-sonnet-4-5-20250929")
+      expect(models).to include("claude-fable-5-2")
     end
 
     it "still returns non-deprecated models" do

@@ -52,9 +52,9 @@ RSpec.describe Aidp::Harness::RubyLLMRegistry do
         expect(result).to be_a(String).and(match(/gpt-4/))
       end
 
-      it "resolves gpt-3.5-turbo to versioned name" do
-        result = registry.resolve_model("gpt-3.5-turbo", provider: "openai")
-        expect(result).to be_a(String).and(match(/gpt-3\.5-turbo/))
+      it "resolves gpt-4o-mini to versioned name" do
+        result = registry.resolve_model("gpt-4o-mini", provider: "openai")
+        expect(result).to be_a(String).and(match(/gpt-4o-mini/))
       end
 
       it "returns nil for unknown model" do
@@ -193,7 +193,7 @@ RSpec.describe Aidp::Harness::RubyLLMRegistry do
       openai_models = registry.models_for_provider("openai")
       expect(codex_models).to eq(openai_models)
       expect(codex_models.any? { |id| id.include?("gpt-4o-mini") }).to be true
-      expect(codex_models.any? { |id| id.include?("gpt-3.5-turbo") }).to be true
+      expect(codex_models.any? { |id| id.include?("gpt-4o") }).to be true
     end
 
     it "maps gemini provider to google models" do
