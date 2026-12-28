@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.50.4](https://github.com/viamin/aidp/compare/aidp/v0.50.3...aidp/v0.50.4) (2026-12-28)
+
+
+### Dependencies
+
+* **deps-dev:** bump the minor-updates group with 2 updates ([#675](https://github.com/viamin/aidp/issues/675)) ([34d247e](https://github.com/viamin/aidp/commit/34d247eddde046f7a644b1dd2fb4af71793eabd8))
+* **deps-dev:** bump webmock from 3.42.0 to 4.3.0 ([#669](https://github.com/viamin/aidp/issues/669)) ([320ec8a](https://github.com/viamin/aidp/commit/320ec8a2d4a308b6c91a3bf5810c6fb7ef0e723c))
+* **deps-dev:** bump webmock from 4.3.0 to 5.1.0 ([#673](https://github.com/viamin/aidp/issues/673)) ([e7c1749](https://github.com/viamin/aidp/commit/e7c1749a962ba80bd63fb59880ffc18d3a7c96c6))
+* **deps-dev:** bump webmock from 5.1.1 to 6.0.0 ([#677](https://github.com/viamin/aidp/issues/677)) ([fb35d84](https://github.com/viamin/aidp/commit/fb35d84698704f1070214686c84ffad5ceb21ebb))
+* **deps:** bump temporalio from 1.12.0 to 1.13.0 in the minor-updates group ([#672](https://github.com/viamin/aidp/issues/672)) ([f380b97](https://github.com/viamin/aidp/commit/f380b97303b6932598292b2b163a36191e74ee5f))
+* **deps:** bump the minor-updates group across 1 directory with 6 updates ([#676](https://github.com/viamin/aidp/issues/676)) ([f620adc](https://github.com/viamin/aidp/commit/f620adcd17d7a571e1a4b11a89f59cf3e3342d0e))
+* **deps:** bump the minor-updates group with 3 updates ([#659](https://github.com/viamin/aidp/issues/659)) ([3bb7e44](https://github.com/viamin/aidp/commit/3bb7e4471b7a49c22f81a5a8f1cae9f71cb3e293))
+
 ## [0.50.3](https://github.com/viamin/aidp/compare/aidp/v0.50.2...aidp/v0.50.3) (2026-11-23)
 
 
